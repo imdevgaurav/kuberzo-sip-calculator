@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kuberzo SIP Calculator
+
+A modern, responsive Systematic Investment Plan (SIP) calculator that helps users estimate the future value of their monthly investments through real-time calculations and interactive financial visualization.
+
+Developed as part of the Kuberzo Web Development Internship assignment.
+
+## Live Demo
+
+[Launch SIP Calculator](https://kuberzo-sip-calculator-self.vercel.app)
+
+## Key Features
+
+- **Real-Time Calculations:** Results update instantly as investment parameters change.
+- **Interactive Inputs:** Numerical input fields synchronized with range sliders.
+- **Investment Visualization:** Dynamic donut chart displaying invested capital and estimated returns.
+- **Input Validation:** Prevents invalid investment parameters and displays appropriate error messages.
+- **Responsive Design:** Adaptive layouts for mobile, tablet and desktop devices.
+- **Financial Education:** Explains SIP calculations, compounding, investment benefits and usage.
+- **Investment Tools:** Navigation to additional investment calculators.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| React | Component-based UI and state management |
+| TypeScript | Type-safe application development |
+| CSS3 | Styling, responsive layouts and visualization |
+| Git & GitHub | Version control |
+| Vercel | Hosting and continuous deployment |
+
+## Calculation Logic
+
+The application uses the future value formula for recurring investments made at the beginning of each month.
+
+**FV = P × [(1 + r)ⁿ − 1] / r × (1 + r)**
+
+Where:
+
+- **FV:** Future investment value
+- **P:** Monthly investment amount
+- **r:** Monthly return rate (annual percentage rate divided by 1200)
+- **n:** Total investment duration in months
+
+Total investment is calculated by multiplying the monthly contribution by the number of months. Estimated returns are calculated by subtracting the invested amount from the future value.
+
+For a zero-percent return rate, the future value equals the total invested amount.
+
+## Input Parameters
+
+| Parameter | Minimum | Maximum |
+|---|---:|---:|
+| Monthly Investment | ₹500 | ₹1,00,000 |
+| Annual Return | 0% | 30% |
+| Investment Period | 1 year | 40 years |
+
+## Project Structure
+
+```text
+kuberzo-sip-calculator/
+├── app/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   └── globals.css
+├── lib/
+│   └── sip.ts
+├── public/
+├── package.json
+├── next.config.ts
+├── tsconfig.json
+└── README.md
+```
+
+The financial calculation logic is separated from the user interface, improving code readability and maintainability.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/imdevgaurav/kuberzo-sip-calculator.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd kuberzo-sip-calculator
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The application is deployed on Vercel with GitHub integration, enabling automatic deployments when changes are pushed to the main branch.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Disclaimer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This application is intended for educational and investment estimation purposes only. Calculated returns are illustrative and do not guarantee actual investment performance. Mutual fund investments are subject to market risks.
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Gaurav Sharma**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Aspiring Software Developer | JavaScript | Java | Python | Backend Development
+
+- [GitHub](https://github.com/imdevgaurav)
+- [LinkedIn](https://www.linkedin.com/in/gaurav--ai/)
+- [Email](mailto:gaurav.sharma.dev9@gmail.com)
