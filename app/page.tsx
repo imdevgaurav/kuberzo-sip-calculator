@@ -1,69 +1,220 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { calculateSIP } from "../lib/sip";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+
+    const [monthlyInvestment, setMonthlyInvestment] = useState("5000");
+    const [annualReturn, setAnnualReturn] = useState("12");
+    const [years, setYears] = useState("10");
+
+    const amount = Number(monthlyInvestment);
+    const rate = Number(annualReturn);
+    const period = Number(years);
+
+    const isValid =
+        monthlyInvestment !== "" &&
+        annualReturn !== "" &&
+        years !== "" &&
+        amount >= 500 &&
+        amount <= 1000000 &&
+        rate >= 0 &&
+        rate <= 30 &&
+        period >= 1 &&
+        period <= 40 &&
+        Number.isInteger(period);
+
+    const result = isValid
+        ? calculateSIP(amount, rate, period)
+        : null;
+
+    const investmentPercentage = result
+        ? (result.totalInvestment / result.totalValue) * 100
+        : 0;
+
+    const formatCurrency = (value: number) => {
+        return value.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        });
+    };
+
+    return (
+        <main>
+            <header className="brand-header">
+                <strong>Kuberzo</strong>
+                <span>Investment Tools</span>
+            </header>
+
+            <h1>SIP Calculator</h1>
+
+            <div className="subtitle">
+                Plan your investments and estimate your future wealth.
+            </div>
+
+            <div className="calculator-grid">
+
+                <div className="input-section">
+
+                    <label htmlFor="investment">
+                        Monthly Investment (₹)
+                    </label>
+
+                    <input
+                        id="investment"
+                        type="number"
+                        min={500}
+                        max={1000000}
+                        value={monthlyInvestment}
+                        onChange={(e) =>
+                            setMonthlyInvestment(e.target.value)
+                        }
+                    />
+
+                    <input
+                        type="range"
+                        aria-label="Monthly investment slider"
+                        min={500}
+                        max={1000000}
+                        step={100}
+                        value={amount}
+                        onChange={(e) =>
+                            setMonthlyInvestment(e.target.value)
+                        }
+                    />
+
+                    <label htmlFor="return">
+                        Expected Annual Return (%)
+                    </label>
+
+                    <input
+                        id="return"
+                        type="number"
+                        min={0}
+                        max={30}
+                        step={0.5}
+                        value={annualReturn}
+                        onChange={(e) =>
+                            setAnnualReturn(e.target.value)
+                        }
+                    />
+
+                    <input
+                        type="range"
+                        aria-label="Annual return slider"
+                        min={0}
+                        max={30}
+                        step={0.5}
+                        value={rate}
+                        onChange={(e) =>
+                            setAnnualReturn(e.target.value)
+                        }
+                    />
+
+                    <label htmlFor="years">
+                        Investment Period (Years)
+                    </label>
+
+                    <input
+                        id="years"
+                        type="number"
+                        min={1}
+                        max={40}
+                        value={years}
+                        onChange={(e) =>
+                            setYears(e.target.value)
+                        }
+                    />
+
+                    <input
+                        type="range"
+                        aria-label="Investment period slider"
+                        min={1}
+                        max={40}
+                        value={period}
+                        onChange={(e) =>
+                            setYears(e.target.value)
+                        }
+                    />
+                </div>
+
+                <div className="result-section" aria-live="polite">
+
+                    {result ? (
+                        <>
+                            <div className="chart-container">
+
+                                <div
+                                    className="donut-chart"
+                                    role="img"
+                                    aria-label={`Invested capital: ${investmentPercentage.toFixed(1)} percent`}
+                                    style={{
+                                        background: `conic-gradient(
+                                            #b8d5cb 0% ${investmentPercentage}%,
+                                            #146b55 ${investmentPercentage}% 100%
+                                        )`
+                                    }}
+                                >
+                                    <div className="chart-center">
+                                        <span>Estimated Value</span>
+                                        <strong>
+                                            {formatCurrency(result.totalValue)}
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div className="chart-legend">
+                                    <span>
+                                        <i className="invested-dot"></i>
+                                        Investment
+                                    </span>
+
+                                    <span>
+                                        <i className="returns-dot"></i>
+                                        Returns
+                                    </span>
+                                </div>
+                            </div>
+
+                            <section className="results">
+                                <p>
+                                    <span>Total Investment</span>
+                                    <strong>
+                                        {formatCurrency(result.totalInvestment)}
+                                    </strong>
+                                </p>
+
+                                <p>
+                                    <span>Estimated Returns</span>
+                                    <strong>
+                                        {formatCurrency(result.estimatedReturns)}
+                                    </strong>
+                                </p>
+
+                                <p>
+                                    <span>Total Estimated Value</span>
+                                    <strong>
+                                        {formatCurrency(result.totalValue)}
+                                    </strong>
+                                </p>
+                            </section>
+                        </>
+                    ) : (
+                        <div role="alert" className="error">
+                            Enter an investment of ₹500–₹10,00,000,
+                            a return of 0–30%, and a period
+                            of 1–40 whole years.
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            <footer className="disclaimer">
+                Returns are illustrative and not guaranteed.
+                Mutual fund investments are subject to market risks.
+            </footer>
+        </main>
+    );
 }
