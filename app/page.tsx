@@ -18,7 +18,7 @@ export default function Home() {
         annualReturn !== "" &&
         years !== "" &&
         amount >= 500 &&
-        amount <= 1000000 &&
+        amount <= 100000 &&
         rate >= 0 &&
         rate <= 30 &&
         period >= 1 &&
@@ -66,7 +66,7 @@ export default function Home() {
                         id="investment"
                         type="number"
                         min={500}
-                        max={1000000}
+                        max={100000}
                         value={monthlyInvestment}
                         onChange={(e) =>
                             setMonthlyInvestment(e.target.value)
@@ -77,7 +77,7 @@ export default function Home() {
                         type="range"
                         aria-label="Monthly investment slider"
                         min={500}
-                        max={1000000}
+                        max={100000}
                         step={100}
                         value={amount}
                         onChange={(e) =>
@@ -203,7 +203,7 @@ export default function Home() {
                         </>
                     ) : (
                         <div role="alert" className="error">
-                            Enter an investment of ₹500–₹10,00,000,
+                            Enter an investment of ₹500–₹1,00,000,
                             a return of 0–30%, and a period
                             of 1–40 whole years.
                         </div>
